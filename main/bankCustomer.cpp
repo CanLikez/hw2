@@ -1,4 +1,4 @@
-#include "BankCustomer.h"
+#include "bankCustomer.h"
 #include <iostream>
 #include <random>
 #include <ctime>
@@ -91,8 +91,8 @@ void BankCustomer::listCashFlowMonth() const {
         cout << "belum ada transaksi bulan ini\n";
 }
 
-void BankCustomer::backdateLastTransaction(int days) {
-    if (transactionHistory.empty()) return;
-    // kurangi timestamp terakhir sebanyak days hari (days * 24*60*60)
-    transactionHistory.back().timestamp -= static_cast<time_t>(days) * 24 * 60 * 60;
-}
+// void BankCustomer::backdateLastTransaction(int days) {
+//     if (transactionHistory.empty()) return;
+//     // kurangi timestamp terakhir sebanyak days hari (days * 24*60*60)
+//     transactionHistory.back().timestamp -= static_cast<time_t>(days) * 24 * 60 * 60;
+// }

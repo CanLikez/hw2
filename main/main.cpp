@@ -1,45 +1,25 @@
 #include <iostream>
-#include <vector>
-#include "Bank.h"
-#include "BankCustomer.h"
+#include "buyer.h"
 using namespace std;
 
-int main() {
-    vector<BankCustomer> data;
+int main()
+{
+    Buyer b1("candra", "1234");
 
-    // akun dummy
-    BankCustomer c1("USR001", 50000);
-    BankCustomer c2("USR002", 100000);
+    cout << "Login (password salah): "
+         << (b1.login("4321") ? "sukses" : "gagal") << endl;
 
-    data.push_back(c1);
-    data.push_back(c2);
+    cout << "Login (password benar): "
+         << (b1.login("1234") ? "sukses" : "gagal") << endl;
 
-    // tes
-    data[0].topUp(25000);
-    data[0].topUp(500000);
+    if (b1.isLoggedIn())
+    {
+        cout << b1.getUsername() << " sedang login." << endl;
+    }
 
-    data[1].topUp(1000);
-    data[1].backdateLastTransaction(31);
-    
-    cout << "\n[All Customers]\n";
-    Bank::listAllCustomers(data);
+    b1.logout();
+    cout << "Setelah logout, status: "
+         << (b1.isLoggedIn() ? "masih login" : "sudah logout") << endl;
 
-    cout << "\n[Top Users Hari Ini]\n";
-    Bank::listTopUsersToday(data, 2);
-
-    cout << "\n[Cashflow Today]\n";
-    data[0].listCashFlowToday();
-    cout << "\n[month]\n";
-    data[0].listCashFlowMonth();
-
-    cout << "\n[Cashflow Today]\n";
-    data[1].listCashFlowToday();
-    cout << "\n[month]\n";
-    data[1].listCashFlowMonth();
-
-    cout << "\n[Transaksi Minggu Ini untuk USR001]\n";
-    Bank::listWeeklyTransactions(data[0]);
-
-    Bank::listDormantAccounts(data);
     return 0;
 }

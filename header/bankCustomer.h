@@ -21,6 +21,7 @@ private:
     vector<BankTransaction> transactionHistory;
 
 public:
+    BankCustomer() : ownerId(""), accountId(""), balance(0.0) {}
     BankCustomer(const string& ownerId, double initialBalance = 0.0);
 
     string getAccountId() const;
@@ -32,7 +33,7 @@ public:
     bool withdraw(double amount);
     void listCashFlowToday() const;
     void listCashFlowMonth() const;
-    void backdateLastTransaction(int days);
+    // void backdateLastTransaction(int days);
 };
 
 #endif
