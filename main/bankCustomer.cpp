@@ -1,4 +1,4 @@
-#include "bankCustomer.h"
+#include "../header/bankCustomer.h"
 #include <iostream>
 #include <random>
 #include <ctime>

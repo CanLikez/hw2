@@ -1,4 +1,4 @@
-#include "buyer.h"
+#include "../header/buyer.h"
 #include <iostream>
 #include <random>
 #include <ctime>

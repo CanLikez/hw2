@@ -1,5 +1,5 @@
-#include "Bank.h"
-#include "BankCustomer.h"
+#include "../header/bank.h"
+#include "../header/bankCustomer.h"
 #include <iostream>
 #include <vector>
 #include <ctime>
